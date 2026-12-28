@@ -132,32 +132,6 @@ export default function LandingPage() {
             </motion.button>
           </Link>
         </motion.div>
-
-        {/* Stats preview */}
-        <motion.div
-          className="mt-16 grid grid-cols-3 gap-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.8 }}
-        >
-          {[
-            { label: "Hunters Awakened", value: "12,847" },
-            { label: "Dungeons Cleared", value: "94,231" },
-            { label: "Shadows Raised", value: "∞" },
-          ].map(({ label, value }) => (
-            <div
-              key={label}
-              className="system-panel rounded-lg p-3 border border-system-blue/20"
-            >
-              <div className="system-panel-inner text-center">
-                <p className="font-mono text-xl font-bold text-system-blue">
-                  {value}
-                </p>
-                <p className="font-mono text-xs text-slate-500 mt-1">{label}</p>
-              </div>
-            </div>
-          ))}
-        </motion.div>
       </div>
 
       {/* Bottom scan line */}
