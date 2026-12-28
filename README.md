@@ -1,11 +1,29 @@
 # Solo Leveling Gym
 
-A single-user training tracker wrapped in the game system from the manhwa
-_Solo Leveling_. Real workout data drives every number on screen — nothing is
-mocked, and nothing can be bought.
+A gym tracker that turns real workouts into a game, based on the manhwa _Solo
+Leveling_. You log sets and runs; the app works out your stats, level, quests
+and penalties from that history.
 
-> **Status:** Foundation and the core training engine are done (stats, e1RM,
-> progressive overload, fatigue). Persistence, UI, and the quest system are next.
+**[Live demo](https://solo-leveling-gym-ashy.vercel.app)** · Next.js 15 · React
+19 · TypeScript · Drizzle · Turso
+
+The demo is read-only for visitors. Logging a workout needs a PIN.
+
+## Features
+
+- **Training log:** sets, runs, estimated one-rep max (e1RM), personal records,
+  and a suggested load for the next session
+- **Status page:** six stats on a radar chart, 28-day strength trends, fatigue
+- **Daily quests:** reset at midnight by a cron job; missing one costs EXP and
+  opens a penalty quest
+- **Shadow army:** most soldiers are tied to a muscle group and weaken when it
+  is not trained
+- **Chronicle:** a one-year activity heatmap, an event timeline, and volume and
+  strength charts
+- **Store and skills:** gold earned from training buys harder challenges, items
+  and cosmetics, never better stats
+- **System voice:** messages written by Gemini, with moderation checks, a daily
+  quota, and a template fallback when the API is unavailable or not configured
 
 ## The one rule
 
@@ -45,7 +63,7 @@ architecture that isn't machine-checked rots within months.
 src/
   core/        Pure domain. Every game rule lives here, and only here.
     shared/      Result, branded units, domain events, TrainingDay
-  ports/       Interfaces only (ClockPort, RngPort)
+  ports/       Interfaces only (ClockPort, RngPort, SystemVoicePort)
   infra/       Port implementations — DB, clock, RNG, config
   server/      Composition root, PIN auth guard, server actions
   ui/          Components and client state
@@ -75,6 +93,7 @@ Requires Node 24 (see `.nvmrc`) and pnpm.
 pnpm install
 cp .env.example .env   # then fill in HUNTER_PIN and SESSION_SECRET
 pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
 
@@ -92,6 +111,14 @@ Generate a session secret with `openssl rand -hex 32`.
 | `pnpm format`        | Apply Prettier                                       |
 | `pnpm db:generate`   | Generate a migration from schema changes             |
 | `pnpm db:migrate`    | Apply migrations                                     |
+
+## Testing
+
+Game rules are pure functions, so most of them are covered by fast unit tests.
+CI runs formatting, lint (including the architecture rules), type checks, tests
+and a production build on every push to `main` and every pull request. It fails
+if line coverage drops below 80% overall or 95% in `src/core`. Playwright covers
+the main user flows and is run locally.
 
 ## Access model
 
